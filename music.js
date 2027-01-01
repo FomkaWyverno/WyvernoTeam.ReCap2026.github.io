@@ -86,5 +86,18 @@
   ['pointerdown','keydown','touchend'].forEach(t => addEventListener(t, () => { if (wanted && !playing()) go(); }));
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (wanted) go(); });
   go();
+
+  // браузер не дає грати звук без дії людини, тому сайт відкривається вхідним екраном: його натискання й запускає музику
+  const gate = document.createElement('button');
+  gate.type = 'button'; gate.id = 'enterGate';
+  gate.innerHTML = '<img src="media/img/logo-winter.webp" alt=""><b>Wyverno Team</b><span>Підсумок 2026 року</span><em>Увійти 🎵</em>';
+  document.body.append(gate);
+  document.documentElement.classList.add('gated');
+  gate.focus({preventScroll:true});
+  gate.addEventListener('click', () => {
+    wanted = true; go();
+    document.documentElement.classList.remove('gated');
+    gate.classList.add('gone'); setTimeout(() => gate.remove(), 600);
+  });
   window.wtMusic = { level(){ if (!meter) return 0; const a = new Float32Array(meter.fftSize); meter.getFloatTimeDomainData(a); return Math.max(...a.map(Math.abs)); } };
 })();

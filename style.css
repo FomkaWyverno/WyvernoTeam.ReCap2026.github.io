@@ -379,3 +379,13 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 16px}
 #musicBtn.on{background:var(--a);color:#17071f;font-weight:800;animation:beat .52s ease-in-out infinite}
 @keyframes beat{50%{box-shadow:0 0 16px var(--a);scale:1.06}}
 @media(max-width:860px){#musicBtn span{display:none}#musicBtn{width:34px;padding:0}}
+
+/* вхідний екран */
+html.gated{overflow:hidden}
+#enterGate{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;border:0;padding:24px;text-align:center;cursor:pointer;color:#fff;font:inherit;background:radial-gradient(circle at 50% 35%,#3a1466,#0d0716 70%);transition:opacity .55s,scale .55s}
+#enterGate img{width:min(46vw,220px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 60px var(--a);animation:pet 4.5s ease-in-out infinite}
+#enterGate b{font-size:clamp(28px,6vw,52px);color:#7df9ff}
+#enterGate span{font-size:clamp(17px,3vw,24px);opacity:.85}
+#enterGate em{font-style:normal;font-weight:800;margin-top:12px;padding:14px 38px;border-radius:40px;background:var(--a);color:#17071f;box-shadow:0 0 30px var(--a)}
+#enterGate:hover em{scale:1.07}
+#enterGate.gone{opacity:0;scale:1.08;pointer-events:none}
