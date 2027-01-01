@@ -87,17 +87,20 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (wanted) go(); });
   go();
 
-  // браузер не дає грати звук без дії людини, тому сайт відкривається вхідним екраном: його натискання й запускає музику
-  const gate = document.createElement('button');
-  gate.type = 'button'; gate.id = 'enterGate';
-  gate.innerHTML = '<img src="media/img/logo-winter.webp" alt=""><b>Wyverno Team</b><span>Підсумок 2026 року</span><em>Увійти 🎵</em>';
-  document.body.append(gate);
-  document.documentElement.classList.add('gated');
-  gate.focus({preventScroll:true});
-  gate.addEventListener('click', () => {
-    wanted = true; go();
-    document.documentElement.classList.remove('gated');
-    gate.classList.add('gone'); setTimeout(() => gate.remove(), 600);
-  });
+  // до натискання кнопки на першому екрані далі не прокрутити: це натискання й дозволяє браузеру увімкнути музику
+  const root = document.documentElement, enter = document.querySelector('.hero .btn');
+  if (enter) {
+    history.scrollRestoration = 'manual';
+    scrollTo({top:0, behavior:'instant'});
+    root.classList.add('gated');
+    enter.addEventListener('click', () => { root.classList.remove('gated'); wanted = true; go(); });
+    // запобіжник: якщо на дуже низькому екрані кнопка не влізла, не замикаємо людину на першому екрані
+    const fit = () => { if (root.classList.contains('gated') && enter.getBoundingClientRect().bottom > innerHeight) root.classList.remove('gated'); };
+    setTimeout(fit, 1600); addEventListener('resize', () => setTimeout(fit, 300));
+    // посилання меню та інші переходи до розділів до того часу не працюють
+    document.addEventListener('click', e => {
+      if (root.classList.contains('gated') && e.target.closest('a[href^="#"]') && !enter.contains(e.target)) e.preventDefault();
+    }, true);
+  }
   window.wtMusic = { level(){ if (!meter) return 0; const a = new Float32Array(meter.fftSize); meter.getFloatTimeDomainData(a); return Math.max(...a.map(Math.abs)); } };
 })();
