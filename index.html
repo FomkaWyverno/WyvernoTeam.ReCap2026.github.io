@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" href="media/img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="media/img/favicon.png">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
 <div id="scrollbar"></div>
@@ -16,7 +16,7 @@
 <nav class="topnav">
   <a class="brand" href="#top"><img src="media/img/logo-winter.webp" alt="">Wyverno Team</a>
   <div class="navlinks">
-    <a href="#overview">Огляд</a><a href="#favorites">Улюблене</a><a href="#moments">Моменти</a><a href="#months">Місяці</a><a href="#timeline">Хронологія</a><a href="#games">Ігри</a><a href="#quiz">Квіз</a><a href="#years">Інші роки</a>
+    <a href="#overview">Огляд</a><a href="#favorites">Улюблене</a><a href="#moments">Моменти</a><a href="#tiktok">TikTok</a><a href="#months">Місяці</a><a href="#timeline">Хронологія</a><a href="#games">Ігри</a><a href="#quiz">Квіз</a><a href="#years">Інші роки</a>
   </div>
   <button id="musicBtn" type="button" aria-label="Фонова музика">🎵 <span>музика</span></button>
   <button id="soundBtn" type="button" aria-label="Звуки сайту">🔊</button>
@@ -81,6 +81,17 @@
   <p class="lead center reveal">Кліпи грають самі без звуку. Натисни, щоб дивитися зі звуком.</p>
   <div class="vid-grid" id="vidGrid"></div>
   <div class="voice-row reveal" id="voices"></div>
+</section>
+
+<section id="tiktok" class="wrap">
+  <h2>Наш TikTok</h2>
+  <p class="lead">Дубляж, мемчики й анонси у вертикальному форматі. Натисни на відео, щоб подивитися.</p>
+  <div class="tt-stats reveal" id="ttStats"></div>
+  <div class="tt-grid" id="ttGrid"></div>
+  <div class="tt-actions">
+    <button class="btn" id="ttMore" type="button"></button>
+    <a class="tt-link" id="ttLink" target="_blank" rel="noopener">@wyvernoteam у TikTok ↗</a>
+  </div>
 </section>
 
 <section id="months" class="wrap panel reveal">
@@ -204,6 +215,7 @@
 <script src="games.js?v=15"></script>
 <script src="card-img.js?v=7"></script>
 <script src="quiz.js?v=21"></script>
-<script src="music.js?v=27"></script>
+<script src="music.js?v=28"></script>
+<script src="tiktok.js?v=37"></script>
 </body>
 </html>

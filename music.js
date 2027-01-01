@@ -54,7 +54,7 @@
     if (m && round % 3 !== 0) note(m, t, STEP*1.7, 'square', .055, .008);            // кожне третє коло без мелодії
     else if (m && s % 4 === 0) note(m, t, STEP*2, 'sine', .12, .008);                // а тут лише «дзвіночки»
   }
-  const otherSound = () => [...document.querySelectorAll('video,audio')].some(m => !m.paused && !m.muted) || window.wtVoice === true;
+  const otherSound = () => [...document.querySelectorAll('video,audio')].some(m => !m.paused && !m.muted) || window.wtVoice === true || window.wtTikTok === true;
   function tick(){
     const broken = document.documentElement.classList.contains('ev-broken');
     master.gain.setTargetAtTime(otherSound() ? DUCK : VOL, ctx.currentTime, .25);

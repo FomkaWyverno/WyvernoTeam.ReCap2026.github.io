@@ -385,3 +385,40 @@ html.gated{overflow:hidden}
 html.gated nav a[href^="#"]:not([href="#top"]){opacity:.3;pointer-events:none}
 @media(max-height:760px){.hero-body{padding:70px 16px 16px}.hero-dragon{width:min(26vh,50vw);margin-bottom:10px}.hero-body h1{font-size:min(9vh,9vw)}.hero-sub{margin:8px 0 14px}.hero-kicker{font-size:min(5vh,6vw)}}
 @media(max-height:500px){.hero-body{padding:62px 16px 8px}.hero-dragon,.hero-sub{display:none}.hero-body h1{font-size:min(12vh,8vw)}.hero-kicker{font-size:7vh}.hero-body .btn{margin-top:10px}}
+
+/* TikTok */
+.tt-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:14px clamp(28px,7vw,90px);margin:6px 0 26px;text-align:center}
+.tt-stats b{display:block;font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.tt-stats span{font-size:14px;color:var(--dim)}
+.tt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tt-grid:not(.all) .tt-extra{display:none}
+.tt-card{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;cursor:pointer;border:1px solid var(--line);background:linear-gradient(160deg,#3a1466,#12081f);transition:translate .25s,box-shadow .25s}
+.tt-card:hover{translate:0 -5px;box-shadow:0 12px 30px -10px var(--a)}
+.tt-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tt-info{position:absolute;inset:auto 0 0;padding:44px 10px 10px;background:linear-gradient(transparent,#000d 55%);color:#fff}
+.tt-info b{display:block;font-size:14px;line-height:1.25}
+.tt-info small{display:block;margin-top:5px;font-size:12px;opacity:.85}
+.tt-play{position:absolute;left:50%;top:45%;translate:-50% -50%;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;background:#0009;border:2px solid #fff9;padding-left:3px}
+.tt-card:hover .tt-play{background:var(--a)}
+.tt-rank{position:absolute;top:10px;left:10px;z-index:1;padding:4px 11px;border-radius:20px;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;color:#17071f;background:linear-gradient(100deg,var(--a),var(--a2));box-shadow:0 4px 14px #0009}
+.tt-rank.r1{background:linear-gradient(100deg,#7df9ff,var(--a))}
+.tt-rank.r3{background:#fff3}
+.tt-rank.r3{color:#fff;backdrop-filter:blur(6px)}
+.tt-actions{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:20px}
+.tt-link{color:var(--a3);font-weight:700}
+@media(max-width:760px){.tt-grid{grid-template-columns:repeat(2,1fr)}}
+/* велике вікно перегляду TikTok */
+html.tt-lock{overflow:hidden}
+#ttView{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:22px;padding:14px;background:#07040ef2;backdrop-filter:blur(8px)}
+#ttView[hidden]{display:none}
+#ttView figure{margin:0;display:flex;flex-direction:column;gap:10px;text-align:center;width:min(100%,calc((100vh - 100px)*9/16),460px)}
+#ttView .tt-screen{width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 50px -10px var(--a)}
+#ttView iframe{width:100%;height:100%;border:0;display:block}
+#ttView figcaption b{display:block;color:#fff}
+#ttView figcaption span{font-size:13px;opacity:.75;color:#fff}
+#ttView button{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid #fff4;background:#ffffff1a;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+#ttView button:hover{background:var(--a);color:#17071f}
+#ttView .tt-close{position:absolute;top:14px;right:14px;font-size:20px}
+@media(max-width:700px){#ttView figure{width:min(100%,calc((100vh - 170px)*9/16))}#ttView .tt-nav{position:absolute;bottom:10px;width:46px;height:46px}#ttView .tt-prev{left:10px}#ttView .tt-next{right:10px}#ttView .tt-close{top:6px;right:6px;width:40px;height:40px}}
+#ttView button{display:grid;place-items:center;padding:0}
+#ttView button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
