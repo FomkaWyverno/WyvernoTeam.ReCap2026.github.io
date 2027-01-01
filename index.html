@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="uk" data-year="2026">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReCap Wyverno Team — Підсумок 2026 року</title>
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="media/img/favicon.png?v=2">
+<link rel="apple-touch-icon" href="media/img/favicon.png">
+<link rel="stylesheet" href="style.css?v=23">
+</head>
+<body>
+<div id="scrollbar"></div>
+<canvas id="sparks" aria-hidden="true"></canvas>
+
+<nav class="topnav">
+  <a class="brand" href="#top"><img src="media/img/logo-winter.webp" alt="">Wyverno Team</a>
+  <div class="navlinks">
+    <a href="#overview">Огляд</a><a href="#favorites">Улюблене</a><a href="#moments">Моменти</a><a href="#months">Місяці</a><a href="#timeline">Хронологія</a><a href="#games">Ігри</a><a href="#quiz">Квіз</a><a href="#years">Інші роки</a>
+  </div>
+  <button id="musicBtn" type="button" aria-label="Фонова музика">🎵 <span>музика</span></button>
+  <button id="soundBtn" type="button" aria-label="Звуки сайту">🔊</button>
+</nav>
+
+<header id="top" class="hero">
+  <div class="hero-wall" id="heroWall"></div>
+  <div class="hero-body">
+    <img class="hero-dragon" id="heroDragon" src="media/img/logo-winter.webp" alt="Дракончик Wyverno Team">
+    <p class="hero-kicker">Wyverno Team:</p>
+    <h1>Підсумок <b>2026</b> року<br>в <span class="shine">Telegram</span></h1>
+    <p class="hero-sub">Цього року ви чули й читали українською в багатьох іграх!</p>
+    <a class="btn" href="#overview">Стислий огляд нашої діяльності ↓</a>
+  </div>
+</header>
+
+<main>
+<section id="overview" class="wrap">
+  <div class="tiles" id="statTiles"></div>
+  <div class="tiles tiles-games" id="gameTiles"></div>
+  <p class="hint">Натисни на плитку, щоб відкрити деталі</p>
+</section>
+
+<section class="wrap panel reveal">
+  <h2>Порівняння з минулим роком</h2>
+  <p class="lead">2026 проти 2025. Біла позначка показує, де ми були рік тому.</p>
+  <div id="compare"></div>
+</section>
+
+<section class="wrap split">
+  <div class="panel reveal">
+    <h2>Звідки пости</h2>
+    <p class="lead">Свої, від друзів по локалізації та репости інших</p>
+    <div class="donut-row"><svg id="donut" viewBox="0 0 120 120"></svg><ul id="donutLegend"></ul></div>
+  </div>
+  <div class="panel reveal">
+    <h2>Реакції — наші друзі</h2>
+    <p class="lead">Чим ви відповідали у 2026</p>
+    <div id="emojis"></div>
+  </div>
+</section>
+
+<section class="wrap split">
+  <div class="panel reveal">
+    <h2>Канал — наше друге «Я»</h2>
+    <p class="lead">Про що ми писали найбільше (власні пости)</p>
+    <svg id="radar" viewBox="-95 -15 410 250"></svg>
+  </div>
+  <div class="panel reveal">
+    <h2>Підсумок у цифрах</h2>
+    <ul class="dotted" id="numbers"></ul>
+  </div>
+</section>
+
+<section id="favorites">
+  <h2 class="big-title reveal">Розгляньмо детальніше ваші улюблені</h2>
+  <div id="favList"></div>
+</section>
+
+<section id="moments" class="wrap">
+  <h2 class="big-title reveal">Найхайповіші моменти</h2>
+  <p class="lead center reveal">Кліпи грають самі без звуку. Натисни, щоб дивитися зі звуком.</p>
+  <div class="vid-grid" id="vidGrid"></div>
+  <div class="voice-row reveal" id="voices"></div>
+</section>
+
+<section id="months" class="wrap panel reveal">
+  <h2>Наш рік за місяцями</h2>
+  <div class="month-tabs" id="monthTabs"></div>
+  <div class="month-chart" id="monthChart"></div>
+  <p class="month-note" id="monthNote"></p>
+</section>
+
+<section class="wrap panel reveal streak">
+  <h2>Найдовша серія днів із постами: <b data-count="12">0</b></h2>
+  <div class="streak-line"><i></i></div>
+  <div class="streak-ends"><span>19 квітня</span><span>30 квітня</span></div>
+  <p class="lead">А всього ми виходили на звʼязок у <b>175</b> днях із 365.</p>
+</section>
+
+<section class="wrap">
+  <h2 class="big-title reveal">Розблоковані досягнення</h2>
+  <div class="ach-grid" id="achievements"></div>
+</section>
+
+<section class="wrap">
+  <h2 class="big-title reveal">Пости, які вам зайшли</h2>
+  <div class="top-grid" id="topPosts"></div>
+</section>
+
+<section class="fancon">
+  <h2 class="big-title reveal">FanCon 2026: вийшли з інтернету</h2>
+  <p class="lead center reveal">6–7 червня, Київ. Косплей, друзі, стрімери, перекладачі.</p>
+  <div class="strip" id="fanconStrip"></div>
+</section>
+
+<section id="timeline" class="wrap">
+  <h2 class="big-title reveal">Погляньте на те, що ми робили цього року</h2>
+  <div class="tl" id="tl"><div class="tl-line"><i id="tlFill"></i></div></div>
+</section>
+
+<section id="games" class="wrap">
+  <h2 class="big-title reveal">Перерва на ігри</h2>
+  <div class="gm-grid">
+    <div class="panel gm-panel reveal">
+      <h2>Дракончик-редактор</h2>
+      <p class="lead">Лови правильні слова, ухиляйся від кальок. Мишка, палець або ← →</p>
+      <div class="gm-hud"><span>Рахунок: <b id="gmScore">0</b></span><span id="gmLives"></span><span>Рекорд: <b id="gmBest">0</b></span></div>
+      <div class="gm-stage">
+        <canvas id="gmCanvas" width="640" height="440" tabindex="0" aria-label="Гра Дракончик-редактор"></canvas>
+        <div class="gm-over" id="gmOver"><div id="gmOverText"></div><button class="btn" id="gmStart">Грати</button></div>
+      </div>
+    </div>
+    <div class="panel gm-panel reveal">
+      <h2>Пари обкладинок</h2>
+      <p class="lead">Знайди всі вісім пар із наших перекладів</p>
+      <div class="gm-hud"><span>Ходів: <b id="gmMoves">0</b></span><span id="gmPairMsg"></span><span>Рекорд: <b id="gmPairBest">—</b></span></div>
+      <div class="gm-pairs" id="gmPairs"></div>
+      <p class="center" style="margin-top:14px"><button class="gm-again" id="gmDeal">Перемішати</button></p>
+    </div>
+  </div>
+  <div class="ev-box reveal">
+    <h2>⚠️ Не натискати</h2>
+    <p class="lead">Ця кнопка «ламає» українізатор на всьому сайті. Щоб полагодити, доведеться знайти 5 файлів перекладу.</p>
+    <button class="ev-red" id="evStart">ЗЛАМАТИ УКРАЇНІЗАТОР</button>
+  </div>
+</section>
+
+<section id="quiz" class="wrap">
+  <h2 class="big-title reveal">Наскільки ти знаєш Wyverno?</h2>
+  <div class="panel qz-box reveal" id="qzBox"></div>
+</section>
+
+<section id="card" class="wrap">
+  <h2 class="big-title reveal">Твоя картка спільноти</h2>
+  <div class="panel cd-wrap reveal">
+    <div class="cd-stage" id="cdStage"><div class="cd-card"><canvas id="cdCanvas" width="1080" height="1350" aria-label="Картка підписника Wyverno Team"></canvas></div></div>
+    <div class="cd-side">
+      <label for="cdNick">Впиши свій нік</label>
+      <input id="cdNick" maxlength="24" autocomplete="off" placeholder="Наприклад, Дракончик">
+      <p class="lead">Пройди квіз, і на картці зʼявиться твоє звання. Нік нікуди не надсилається.</p>
+      <button class="btn" id="cdSave">Зберегти картинку</button>
+      <p class="lead" id="cdMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="thanks" class="thanks">
+  <img class="thanks-dragon reveal" src="media/img/p88.webp" alt="">
+  <h2 class="reveal">Дякуємо за те, що були частиною спільноти <span class="shine">Wyverno Team</span> у 2026 році!</h2>
+  <div class="subs reveal">
+    <div><b data-count="183">0</b><small>на початку року</small></div>
+    <span>→</span>
+    <div><b data-count="642">0</b><small>наприкінці року</small></div>
+  </div>
+  <p class="lead center reveal">У 2027 плануємо повністю завершити <b>Detroit: Become Human</b> і взятися за нові цікаві проєкти.</p>
+  <button class="btn reveal" id="partyBtn">Запалити свято 🎉</button>
+</section>
+
+<section id="years" class="wrap panel reveal">
+  <h2>Перегляньте підсумки інших років</h2>
+  <div class="year-tabs" id="yearTabs"></div>
+  <div id="yearBody"></div>
+</section>
+</main>
+
+<footer>Wyverno Team · українізація ігор · зібрано з архіву Telegram-каналу, березень 2024 — 1 січня 2027</footer>
+
+<div id="evHud" class="ev-hud" hidden>
+  <div class="ev-top"><b id="evMsg"></b><span id="evCount">0/5</span></div>
+  <div class="ev-track"><i id="evBar"></i></div>
+  <div class="ev-actions"><button id="evHint">Підказка</button><button id="evStop">Повернути все</button></div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <button class="modal-x" id="modalClose" aria-label="Закрити">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="data.js?v=3"></script>
+<script src="app.js?v=19"></script>
+<script src="sounds.js?v=21"></script>
+<script src="games.js?v=15"></script>
+<script src="card-img.js?v=7"></script>
+<script src="quiz.js?v=21"></script>
+<script src="music.js?v=23"></script>
+</body>
+</html>
