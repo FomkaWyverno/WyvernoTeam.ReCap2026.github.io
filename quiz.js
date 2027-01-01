@@ -16,9 +16,9 @@ const QUIZ = [
   {q:'Як звати андроїда, що вітала нас із Різдвом і Новим роком?', img:390, o:['Хлоя','Кара','Норт','Аліса'], why:'«Нехай Санта подарує вам Андроїда!»'},
   {q:'Куди команда виїхала наживо в червні?', img:258, hide:true, o:['FanCon у Києві','Gamescom','Comic Con у Варшаві','Фестиваль у Чернігові'], why:'6–7 червня.'},
   {q:'Скільки різних ролей у дубляжі Detroit?', img:44, o:['138','51','17','300'], why:'Записано 91, задіяно 51 актора.'},
-  {q:'Що з цього написано правильно?', img:137, o:['брати участь','приймати участь','на протязі року','міроприємство'], why:'Дракончик-редактор схвалює.'}
+  {q:'Що з цього написано правильно?', img:137, o:['брати участь','приймати участь','на протязі року','міроприємство'], why:'Віверна-редакторка схвалює.'}
 ];
-const RANKS = [[10,'Почесний дракон'],[7,'Редактор зі стажем'],[4,'Свій у норі'],[0,'Новенький дракончик']];
+const RANKS = [[10,'Почесна віверна'],[7,'Редактор зі стажем'],[4,'Свій у норі'],[0,'Новеньке вівернятко']];
 const rank = s => RANKS.find(r => s >= r[0])[1];
 const saved = () => { const v = localStorage.getItem('wt-quiz'); return v === null ? null : +v; };
 const shuffle = a => { for (let i = a.length-1; i > 0; i--) { const j = Math.random()*(i+1)|0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -27,7 +27,7 @@ let n = 0, score = 0, audio = null;
 
 function intro(){
   const b = saved();
-  box.innerHTML = `<img class="qz-logo" src="media/img/logo-winter.webp" alt=""><p>${QUIZ.length} запитань про наш рік. Набереш усі — станеш почесним драконом.</p>
+  box.innerHTML = `<img class="qz-logo" src="media/img/logo-winter.webp" alt=""><p>${QUIZ.length} запитань про наш рік. Набереш усі — станеш почесною віверною.</p>
     ${b === null ? '' : `<p class="lead">Твій рекорд: ${b}/${QUIZ.length}</p>`}<button class="btn" data-qz="start">Почати квіз</button>`;
 }
 function ask(){
@@ -91,7 +91,7 @@ function draw(){
   const name = nick.value.trim() || 'Твій нік';
   c.fillStyle = '#fff'; fit(name, 92, 900, 920); c.fillText(name, W/2, 925);
   c.fillStyle = '#bcaed4'; fit('я з Wyverno Team', 40, 400, 900); c.fillText('я з Wyverno Team', W/2, 1005);
-  const s = saved(), title = s === null ? 'Дракон зі зграї' : rank(s), sub = s === null ? 'одна з 642 причин робити далі' : `квіз: ${s} з ${QUIZ.length}`;
+  const s = saved(), title = s === null ? 'Віверна зі зграї' : rank(s), sub = s === null ? 'одна з 642 причин робити далі' : `квіз: ${s} з ${QUIZ.length}`;
   const pill = c.createLinearGradient(190, 0, 890, 0); pill.addColorStop(0,'#c45cff'); pill.addColorStop(1,'#ff6ad5');
   c.fillStyle = pill; c.beginPath(); c.roundRect(150, 1065, 780, 110, 55); c.fill();
   c.fillStyle = '#17071f'; fit(title, 54, 900, 720); c.fillText(title, W/2, 1122);

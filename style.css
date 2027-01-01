@@ -361,7 +361,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 16px}
 /* ореол довкола картки під курсором */
 .gm-card:hover{filter:drop-shadow(0 0 12px var(--a))}
 
-/* дракончики на плитках огляду */
+/* віверни на плитках огляду */
 .tile .tile-pet{position:absolute;top:10px;left:8px;width:112px;height:112px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 8px 14px #0008);animation:pet 4.5s ease-in-out infinite;transition:scale .35s cubic-bezier(.2,2,.4,1)}
 .tile .tile-pet.pet-0{left:auto;right:8px;top:8px}
 .tile .tile-pet.pet-1{animation-delay:-1.5s}
