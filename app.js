@@ -295,3 +295,13 @@ tick();
 $('#partyBtn').onclick = () => { if(calm) return; [.2,.5,.8].forEach((p,i)=>setTimeout(()=>burst(innerWidth*p, innerHeight*.5, 90), i*220)); };
 new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting && !calm){ burst(innerWidth/2, innerHeight*.6, 140); o.disconnect(); } },{threshold:.4}).observe($('#thanks'));
 $('#heroDragon').onclick = e => { const d = e.target; d.classList.remove('spin'); void d.offsetWidth; d.classList.add('spin'); burst(e.clientX,e.clientY,50); };
+
+// меню-бургер на вузьких екранах
+(() => {
+  const nav = document.querySelector('.topnav'), btn = document.getElementById('menuBtn');
+  const set = open => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+  // закриваємо після вибору розділу, кліком повз меню та клавішею Esc
+  document.addEventListener('click', e => { if (!e.target.closest('#menuBtn') && (!nav.contains(e.target) || e.target.closest('.navlinks a'))) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
