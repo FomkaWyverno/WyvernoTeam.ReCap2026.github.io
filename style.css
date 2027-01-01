@@ -422,3 +422,6 @@ html.tt-lock{overflow:hidden}
 @media(max-width:700px){#ttView figure{width:min(100%,calc((100vh - 170px)*9/16))}#ttView .tt-nav{position:absolute;bottom:10px;width:46px;height:46px}#ttView .tt-prev{left:10px}#ttView .tt-next{right:10px}#ttView .tt-close{top:6px;right:6px;width:40px;height:40px}}
 #ttView button{display:grid;place-items:center;padding:0}
 #ttView button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+/* підтримка авторів */
+.thanks-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+.btn.donate{background:linear-gradient(100deg,#7df9ff,var(--a));text-decoration:none}
